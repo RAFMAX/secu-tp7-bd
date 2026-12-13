@@ -2,7 +2,7 @@
 // Exo 16 : encode en JSON les personnes, le nombre de lignes et le total des points
 require "db.php";
 
-// [Cours slide __] SELECT puis fetchAll()
+// [Cours ch5, slides 83-84] SELECT puis fetchAll()
 $persons = $pdo->query("SELECT id, nom, prenom, points FROM person ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 $lignes = count($persons);
 
@@ -12,7 +12,7 @@ foreach ($persons as $person) {
     $points += $person["points"];
 }
 
-// [Cours slide __] json_encode() : tableau PHP vers texte JSON
+// [Cours ch3, slide 34] json_encode() : tableau PHP vers texte JSON
 $json = json_encode(["data" => $persons, "lignes" => $lignes, "points" => $points], JSON_UNESCAPED_UNICODE);
 ?>
 <!DOCTYPE html>

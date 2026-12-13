@@ -2,7 +2,7 @@
 // Exo 12 : affiche le contenu de la table person
 require "db.php";
 
-// [Cours slide __] query() : exécute une requête SELECT ; fetchAll() : récupère toutes les lignes
+// [Cours ch5, slides 83-84] query() : exécute une requête SELECT ; fetchAll() : récupère toutes les lignes
 $persons = $pdo->query("SELECT id, nom, prenom, points FROM person ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>

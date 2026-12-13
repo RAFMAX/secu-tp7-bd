@@ -2,7 +2,7 @@
 // Exo 16 : page principale, le tableau est lu dans la base de données
 require "db.php";
 
-// [Cours slide __] SELECT puis fetchAll() : tableau associatif des personnes
+// [Cours ch5, slides 83-84] SELECT puis fetchAll() : tableau associatif des personnes
 $persons = $pdo->query("SELECT id, nom, prenom, points FROM person ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 
 // count() : nombre de lignes (cours ch6, slide 65)

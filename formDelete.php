@@ -1,4 +1,10 @@
-<?php // Exo 16 : Supprimer une personne ?>
+<?php
+// Exo 16 : Supprimer une personne
+// Message d'erreur laissé par la page de traitement, affiché une seule fois (cours ch6, slide 76)
+session_start();
+$error = $_SESSION["error"] ?? "";
+unset($_SESSION["error"]);
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,7 +16,11 @@
     <div class="form_page">
         <h2>Supprimer une personne</h2>
 
-        <!-- [Cours slide __] Formulaire en POST vers deletePerson.php -->
+        <?php if ($error !== ""): ?>
+            <p class="error"><?= htmlspecialchars($error) ?></p>
+        <?php endif; ?>
+
+        <!-- [Cours ch5, slide 102] Formulaire en POST vers deletePerson.php -->
         <form action="deletePerson.php" method="post">
             <div class="form_group">
                 <label class="form_label" for="id">ID:</label>

@@ -28,6 +28,9 @@ SELECT table_name FROM information_schema.partitions LIMIT 5;
 DESCRIBE person;
 
 -- Exo 10 : CRUD (on affiche la table après chaque requête)
+-- On vide la table pour pouvoir relancer le script (efface les lignes existantes)
+DELETE FROM person;
+
 -- Insertion de 2 lignes
 INSERT INTO person VALUES (1, "JOHN", "DOE", 15);
 INSERT INTO person VALUES (2, "BOB", "CARLTON", 9);
